@@ -1,6 +1,8 @@
 const canvas = document.getElementById('canvas');
 const colorInput = document.getElementById('color');
 const sizeInput = document.getElementById('size');
+const drawButton = document.getElementById('draw-btn');
+const eraseButton = document.getElementById('erase-btn');
 
 canvas.width = 500;
 canvas.height = 500;
@@ -18,6 +20,7 @@ function clearCanvas() {
 }
 
 let lastClicked = null;
+let mode = 'draw';
 ctx.lineCap = 'round';
 
 canvas.addEventListener('mousedown', event => {
@@ -26,6 +29,13 @@ canvas.addEventListener('mousedown', event => {
     ctx.strokeStyle = colorInput.value;
     ctx.lineWidth = sizeInput.value;
     ctx.beginPath();
+
+    if (mode === 'erase') {
+        ctx.globalCompositeOperation = 'destination-out';
+    }
+    else {
+        ctx.globalCompositeOperation = 'source-over';
+    }
 });
 
 canvas.addEventListener('mousemove', event => {
@@ -46,6 +56,13 @@ canvas.addEventListener('mouseleave', () => {
     lastClicked = null;
 });
 
+drawButton.addEventListener('click', () => {
+    mode = 'draw';
+});
+
+eraseButton.addEventListener('click', () => {
+    mode = 'erase';
+});
 
 
 
