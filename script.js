@@ -3,6 +3,8 @@ const colorInput = document.getElementById('color');
 const sizeInput = document.getElementById('size');
 const drawButton = document.getElementById('draw-btn');
 const eraseButton = document.getElementById('erase-btn');
+const clearButton = document.getElementById('clear-btn');
+const undoButton = document.getElementById('undo-btn');
 
 canvas.width = 500;
 canvas.height = 500;
@@ -63,6 +65,13 @@ drawButton.addEventListener('click', () => {
 eraseButton.addEventListener('click', () => {
     mode = 'erase';
 });
+
+clearButton.addEventListener('click', () => {
+    clearCanvas();
+});
+
+
+
 
 
 
