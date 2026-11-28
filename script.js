@@ -17,16 +17,30 @@ function drawLine(from, to) {
     ctx.stroke();
 }
 
+function saveCanvas() {
+    historyOfCanvas.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+}
+
 function clearCanvas() {
+    saveCanvas();
     ctx.clearRect(0, 0, 500, 500);
+}
+
+function undo() {
+    if (historyOfCanvas.length > 0) {
+        const image = historyOfCanvas.pop()
+        ctx.putImageData(image, 0, 0);
+    }
 }
 
 let lastClicked = null;
 let mode = 'draw';
 ctx.lineCap = 'round';
+const historyOfCanvas = [];
 
 canvas.addEventListener('mousedown', event => {
     lastClicked = { x: event.offsetX, y: event.offsetY };
+    saveCanvas();
 
     ctx.strokeStyle = colorInput.value;
     ctx.lineWidth = sizeInput.value;
@@ -68,6 +82,10 @@ eraseButton.addEventListener('click', () => {
 
 clearButton.addEventListener('click', () => {
     clearCanvas();
+});
+
+undoButton.addEventListener('click', () => {
+    undo();
 });
 
 
