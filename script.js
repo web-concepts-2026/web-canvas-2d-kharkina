@@ -5,6 +5,7 @@ const drawButton = document.getElementById('draw-btn');
 const eraseButton = document.getElementById('erase-btn');
 const clearButton = document.getElementById('clear-btn');
 const undoButton = document.getElementById('undo-btn');
+const stampButton = document.getElementById('stamp-btn');
 
 canvas.width = 500;
 canvas.height = 500;
@@ -33,14 +34,31 @@ function undo() {
     }
 }
 
+function stamp(p) {
+    ctx.fillStyle = colorInput.value;
+    ctx.globalCompositeOperation = 'source-over';
+
+    ctx.beginPath();
+    // ctx.arc(p.x, p.y, 25, 0, Math.PI * 2); - circle
+    ctx.moveTo(p.x, p.y - 15); // triangle
+    ctx.lineTo(p.x + 15, p.y + 10);
+    ctx.lineTo(p.x - 15, p.y + 10);
+    ctx.closePath();
+    ctx.fill();
+}
+
 let lastClicked = null;
 let mode = 'draw';
 ctx.lineCap = 'round';
 const historyOfCanvas = [];
 
 canvas.addEventListener('mousedown', event => {
-    lastClicked = { x: event.offsetX, y: event.offsetY };
     saveCanvas();
+    if (mode === 'stamp') {
+        stamp({x: event.offsetX, y: event.offsetY});
+        return;
+    }
+    lastClicked = { x: event.offsetX, y: event.offsetY };
 
     ctx.strokeStyle = colorInput.value;
     ctx.lineWidth = sizeInput.value;
@@ -86,6 +104,10 @@ clearButton.addEventListener('click', () => {
 
 undoButton.addEventListener('click', () => {
     undo();
+});
+
+stampButton.addEventListener('click', () => {
+    mode = 'stamp';
 });
 
 
